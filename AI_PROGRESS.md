@@ -1,0 +1,65 @@
+# سجل التقدم
+
+## Phase 1 — Project Setup
+
+- Current Phase: Phase 1 — Project Setup
+- Status: **معلّقة عند التحقق الفعلي** — تحليل المتطلبات وتجهيز ملفات المشروع والهيكل والحزم أُنجزت، لكن لم يمكن تشغيل Flutter أو حل الحزم في هذه البيئة لغياب Flutter SDK. لذلك لم تُعلَن المرحلة مكتملة، ولم تبدأ Phase 2.
+- Completed Tasks:
+  - قراءة `project_requirements.md` و`AI_WORKFLOW.md` وتحليل النطاق: ثلاث وجهات رئيسية فقط، عمل محلي بلا حساب أو خادم، SQLite، Provider، Material 3، العربية وRTL.
+  - توثيق نموذج البيانات والعلاقات وقواعد حساب الدفعات في `flutter_app/ARCHITECTURE.md`: مهمة مستقلة، دين من نوع `receivable` أو `payable`، ودفعات متعددة مرتبطة بالدين بمفتاح أجنبي وحذف متسلسل بعد تأكيد المستخدم.
+  - توثيق ثوابت الحساب: المسدد مجموع الدفعات، والمتبقي المبلغ الأصلي ناقص المسدد، وحالة السداد محسوبة وليست قابلة للتحرير؛ الدفعات الموجبة لا تتجاوز المتبقي وتُسجل بمعاملة SQLite.
+  - إنشاء مشروع Flutter أساسي داخل `flutter_app/` مع إعداد Android وGradle Wrapper، إعداد التحليل والحزم، الهيكل المقترح، وثيم Material 3 مع RTL وخط Cairo المحلي المرخص.
+  - إضافة شاشة مؤقتة لاختبار نقطة التشغيل واختبار widget smoke test؛ لم تُنشأ قاعدة البيانات أو CRUD أو واجهات المنتج، التزاماً بحدود Phase 1.
+  - اجتياز فحوص ساكنة محلية لملف YAML، وجود الحزم والأصول، سلامة XML، وصحة أرشيف Gradle Wrapper ووجود ملفات الهيكل.
+- Created Files:
+  - `flutter_app/.gitignore`
+  - `flutter_app/README.md`
+  - `flutter_app/ARCHITECTURE.md`
+  - `flutter_app/analysis_options.yaml`
+  - `flutter_app/pubspec.yaml`
+  - `flutter_app/assets/fonts/Cairo-Variable.ttf`
+  - `flutter_app/assets/fonts/OFL.txt`
+  - `flutter_app/assets/fonts/README.md`
+  - `flutter_app/android/settings.gradle`
+  - `flutter_app/android/build.gradle`
+  - `flutter_app/android/gradle.properties`
+  - `flutter_app/android/gradle/wrapper/gradle-wrapper.properties`
+  - `flutter_app/android/gradle/wrapper/gradle-wrapper.jar`
+  - `flutter_app/android/gradlew`
+  - `flutter_app/android/gradlew.bat`
+  - `flutter_app/android/app/build.gradle`
+  - `flutter_app/android/app/src/main/AndroidManifest.xml`
+  - `flutter_app/android/app/src/main/kotlin/com/example/tasks_debts_app/MainActivity.kt`
+  - `flutter_app/android/app/src/main/res/drawable/launch_background.xml`
+  - `flutter_app/android/app/src/main/res/values/strings.xml`
+  - `flutter_app/android/app/src/main/res/values/styles.xml`
+  - `flutter_app/lib/main.dart`
+  - `flutter_app/lib/app.dart`
+  - `flutter_app/lib/core/constants/app_colors.dart`
+  - `flutter_app/lib/core/constants/app_constants.dart`
+  - `flutter_app/lib/core/theme/app_theme.dart`
+  - `flutter_app/lib/core/utils/.gitkeep`
+  - `flutter_app/lib/database/.gitkeep`
+  - `flutter_app/lib/models/.gitkeep`
+  - `flutter_app/lib/repositories/.gitkeep`
+  - `flutter_app/lib/providers/.gitkeep`
+  - `flutter_app/lib/screens/project_setup_screen.dart`
+  - `flutter_app/lib/widgets/.gitkeep`
+  - `flutter_app/test/widget_test.dart`
+- Modified Files:
+  - `AI_PROGRESS.md` — إنشاء سجل المرحلة الحالية.
+  - `flutter_app/a.txt` — حذف الملف الفارغ الأولي بعد إنشاء هيكل التطبيق.
+- Tests:
+  - **نجح (ساكن):** تحليل `pubspec.yaml` و`analysis_options.yaml`، والتحقق من حزم `provider`, `sqflite`, `path`, `intl` و`flutter_localizations` وخط Cairo وترخيصه.
+  - **نجح (ساكن):** تحليل جميع ملفات Android XML، فحص سلامة ملف Gradle Wrapper JAR، قابلية تنفيذ `gradlew`، والتحقق من ملفات الهيكل المطلوبة.
+  - **متعذر (تشغيل فعلي):** `flutter --version`, `flutter pub get`, `flutter analyze`, `flutter test`, `flutter run`؛ جميعها توقفت برمز 127 لأن الأمر `flutter` غير موجود. لم يُنشأ `pubspec.lock` ولم يُدّع نجاح تشغيل التطبيق.
+- Known Issues:
+  - لا توجد في بيئة العمل أوامر Flutter أو Dart أو Java/JDK أو Android SDK/ADB أو Gradle، كما أن `ANDROID_HOME` و`ANDROID_SDK_ROOT` غير مضبوطين؛ لذا تعذر اختبار تشغيل التطبيق على محاكي/جهاز أو حل الحزم.
+  - إعدادات Gradle الحالية هي نقطة أساس يدوية ولم تُتحقق بالبناء مع Flutter SDK في هذه البيئة؛ يجب مراجعتها عند توفر SDK قبل اعتماد نجاح التشغيل.
+- Next Phase: **البقاء في Phase 1**. بعد توفير Flutter SDK (يوصى 3.32+ مع Dart 3.8+)، وJDK 17 وAndroid SDK، شغّل من `flutter_app/`: `flutter pub get`, `flutter analyze`, `flutter test`, ثم `flutter run` على جهاز/محاكي. لا تبدأ Phase 2 حتى ينجح اختبار التشغيل الأساسي.
+- Important Decisions:
+  - مجلد التطبيق هو `flutter_app/`، والمنصة المستهدفة Android فقط؛ ملف `android/local.properties` سيُنشأ محلياً بواسطة Flutter ولا يُحفظ في Git.
+  - إعداد اللغة الافتراضية `ar`، واتجاه RTL، وMaterial 3؛ خط Cairo مرفق مع رخصة SIL OFL. الألوان المركزية: أزرق للمهام، أخضر لديون لي، وبرتقالي لديون عليّ.
+  - `YER` (ريال يمني) العملة الافتراضية كافتراض قابل للتغيير، وإعداد العملة ومنازلها العشرية مركزي في `AppConstants`.
+  - لمعالجة دقة المبالغ، القرار المبدئي في مرحلة قاعدة البيانات هو تخزين الوحدات الصغرى كأعداد صحيحة بدلاً من الاعتماد على `REAL`/`double`، مع اشتقاق الرصيد والحالة من الدفعات. لم يُطبّق هذا القرار بعد.
+  - تُحفظ حالة الوجهات الثلاث لاحقاً عبر التنقل دون إعادة إنشائها؛ `database`, `models`, `repositories`, `providers`, `screens`, `widgets` مهيأة للفصل بين المسؤوليات. لم يبدأ تنفيذ Phase 2 أو Phase 3.
